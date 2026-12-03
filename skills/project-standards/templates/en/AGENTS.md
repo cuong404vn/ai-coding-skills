@@ -32,9 +32,12 @@ Full rules: [PROJECT_RULES.md](PROJECT_RULES.md). If anything conflicts, `PROJEC
 
 ## When a Task or Milestone Is Done
 
-- Re-read your own diff once before reporting; remove debug code and fix obvious gaps.
+- Glance over your own diff before reporting (leftover debug code, unused imports, a missed requirement). Keep it quick.
 - Report: what changed, checks run and results, what is not verified, suggestions.
-- For anything beyond a trivial edit, ask: "Do you want me to re-read all these changes to check they are correct, complete, with nothing extra or missing, and no bugs, logic errors or technical debt?" Report findings first; fix only after the owner confirms.
+- **Full review policy: `ask`** (options: `ask` · `always for medium/large` · `never`).
+  - Never run a full review on your own. Small changes (1–2 files, small fixes): do not offer one.
+  - Medium/large changes (new feature, several files, refactor, migration, milestone): ask **once** — at the start when planning, or at the end if you did not ask earlier: "Do you want me to re-read all the changes to check they are correct and complete, with nothing extra or missing, and no bugs, logic errors or technical debt?"
+  - If the owner said yes at the start, run it when the code is done without asking again. Report findings first; fix only after the owner confirms.
 
 ## Must Not
 

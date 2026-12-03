@@ -32,9 +32,12 @@ Quy tắc đầy đủ: [PROJECT_RULES.md](PROJECT_RULES.md). Nếu có mâu thu
 
 ## Khi xong một việc hoặc một mốc tiến độ
 
-- Đọc lại diff của chính mình một lượt trước khi báo; xóa code debug, bổ sung chỗ thiếu rõ ràng.
+- Lướt nhanh diff của chính mình trước khi báo (code debug sót lại, import thừa, yêu cầu bị bỏ sót). Làm nhanh, không mất thời gian.
 - Báo cáo: đã thay đổi gì, đã chạy kiểm tra gì và kết quả, phần chưa kiểm chứng, đề xuất.
-- Với mọi thay đổi không phải sửa vặt, hỏi: "Bạn có muốn em rà lại toàn bộ các thay đổi vừa rồi xem đã đúng, đủ, chuẩn chưa, có thừa/thiếu, có bug, lỗi logic hay nợ kỹ thuật nào không?" Báo kết quả rà soát trước; chỉ sửa sau khi chủ dự án xác nhận.
+- **Chính sách rà soát toàn bộ: `hỏi`** (tùy chọn: `hỏi` · `luôn làm với thay đổi vừa/lớn` · `không bao giờ`).
+  - Không bao giờ tự ý rà soát toàn bộ. Thay đổi nhỏ (1–2 file, sửa vặt): không hỏi.
+  - Thay đổi vừa/lớn (tính năng mới, nhiều file, refactor, migration, mốc tiến độ): hỏi **một lần duy nhất** — ngay lúc đầu khi lên kế hoạch, hoặc lúc cuối nếu đầu chưa hỏi: "Code xong bạn có muốn em rà lại toàn bộ các thay đổi xem đã đúng, đủ, chuẩn chưa, có thừa/thiếu, có bug, lỗi logic hay nợ kỹ thuật nào không?"
+  - Nếu chủ dự án đồng ý từ đầu thì code xong cứ rà soát luôn, không hỏi lại. Báo kết quả trước; chỉ sửa sau khi chủ dự án xác nhận.
 
 ## Cấm
 

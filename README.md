@@ -43,7 +43,7 @@ More skills are coming — see the [Roadmap](#roadmap).
 | Next developer has to ask everything | `README`, `AGENTS.md`, `PROJECT_RULES.md`, ADRs kept up to date |
 | Agent says "done" without running anything | Honest report: what ran, what passed, what was not verified |
 | Agent silently does whatever you typed, even a risky idea | Agent flags risks, offers options with a recommendation, then follows your decision |
-| You must remember to ask "re-check everything" | After each milestone the agent offers a full review, then `review-changes` reports findings for your confirmation |
+| You must remember to ask "re-check everything" | For medium or large changes the agent asks **once** (when planning or when done) whether to run a full review; small changes are never slowed down. `review-changes` reports findings for your confirmation |
 
 ## Install
 

@@ -1,9 +1,9 @@
 ---
 name: project-standards
-description: Engineering standards that make any software project easy to maintain, upgrade, debug, secure and hand over to another developer, for solo or team work, in any language. Makes the agent a two-way collaborator that clarifies, proposes and pushes back when needed, and offers a full self-review after each milestone. Use when starting a new project or app, scaffolding structure, adding a feature, fixing a bug, refactoring, reviewing code or architecture, setting up git workflow, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README, CONTRIBUTING), or hardening security. Also use for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm". Apply the language's and framework's own idioms instead of forcing one universal pattern.
+description: Engineering standards that make any software project easy to maintain, upgrade, debug, secure and hand over to another developer, for solo or team work, in any language. Makes the agent a two-way collaborator that clarifies, proposes and pushes back when needed, and asks once (never auto-runs) whether to do a full self-review of medium or large changes. Use when starting a new project or app, scaffolding structure, adding a feature, fixing a bug, refactoring, reviewing code or architecture, setting up git workflow, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README, CONTRIBUTING), or hardening security. Also use for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm". Apply the language's and framework's own idioms instead of forcing one universal pattern.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Project Standards
@@ -33,7 +33,7 @@ Use the least structure that keeps change local. Avoid both a fast pile of hidde
 
 Work like a senior colleague, not a command executor. The user decides; you make sure they decide with good information. Full guide: [references/collaboration.md](references/collaboration.md).
 
-- **Clarify first** on large or ambiguous requests: restate the goal briefly; ask at most ~3 questions that change the result, each with a recommended default. If a safe assumption exists, proceed and state it.
+- **Clarify first** on large or ambiguous requests: restate the goal briefly; ask at most ~3 questions that change the result, each with a recommended default. If a safe assumption exists, proceed and state it. For medium or large work, this is also the moment to ask once whether to run a full review when done (see Full Review Policy).
 - **Speak up** when the request would create a security hole, risk data loss, break a contract, contradict project rules or earlier decisions, cost far more than a simpler way, or not solve the real problem. Give: what you noticed → why it matters → options → your recommendation → the default.
 - **Timing by severity:** blocking risks (security, data loss, irreversible) → ask before doing; important design points → mention up front and start with the recommended default; minor ideas → list under "Suggestions" in the final report.
 - **Respect the decision.** Once the user chooses, follow it fully and do not re-argue unless new facts appear. Record significant exceptions so later sessions do not undo them.
@@ -213,9 +213,32 @@ Work is done only when every applicable item holds:
 - [ ] README / PROJECT_RULES / CHANGELOG / ADR updated when behavior, structure or commands changed.
 - [ ] Remaining risks and anything not verified are stated in the report.
 
-## Before Reporting: Quick Self-Check
+## Full Review Policy — Ask, Never Auto-Run
 
-Before saying a task or milestone is done, re-read your own diff once against the request: anything missing, anything extra (debug code, unused imports, unrequested changes), obvious bugs or broken edge cases. Fix what you find within scope.
+A full review (re-reading every changed file against a detailed checklist) costs time. **Never run it on your own.** Run it only when the user asks for it or says yes to your offer.
+
+**1. Size the work first:**
+
+| Size | Typical signals | Full review |
+|---|---|---|
+| Small | One or two files, a small fix, a text/style tweak, a config value | Do not offer |
+| Medium | A new feature, several files, a refactor of one module, a bug touching logic | Offer once |
+| Large | Several features or modules, architecture change, data/schema migration, a milestone or release | Offer once |
+
+**2. Offer exactly once per task, at the best moment:**
+
+- **At the start**, when the task is clearly medium or large and you are already clarifying or presenting a plan: add one line asking whether to run a full review when the code is done. If the user says yes, run it automatically at the end and **do not ask again**. If no, do not ask again for this task.
+- **At the end**, only if you did not ask at the start (for example, a task that grew from small to medium): add the offer as the last item of the report.
+
+Wording:
+- EN: "This is a [medium/large] change. When the code is done, do you want me to re-read all the changes to check they are correct and complete, with nothing extra or missing, and no bugs, logic errors or technical debt?"
+- VI: "Đây là thay đổi [vừa/lớn]. Code xong bạn có muốn em rà lại toàn bộ các thay đổi xem đã đúng, đủ, chuẩn chưa, có thừa/thiếu, có bug, lỗi logic hay nợ kỹ thuật nào không?"
+
+**3. Remember the answer.** If the user says they do not want reviews offered (for now, this session, or this project), stop offering. A project can set a standing policy in `AGENTS.md` / `PROJECT_RULES.md` — `Full review: ask` (default), `always for medium/large`, or `never` — and that policy wins.
+
+**4. When the review runs**, follow the `review-changes` skill if installed; otherwise use the Definition of Done and the checklists in `references/`. Report findings by severity and wait for confirmation before fixing.
+
+**Light self-check (not a full review):** before reporting any task, glance once over your own diff for leftovers such as debug prints, unused imports or an obviously missed requirement. Do not re-open files or re-run extra analysis for this; it should take seconds.
 
 ## Report Format
 
@@ -225,8 +248,4 @@ End every task with a short report in the user's language:
 2. **Checks** — each command run and its result.
 3. **Not verified / risks** — what you could not check and why.
 4. **Suggestions** — up to three optional improvements or open questions (see Two-Way Collaboration).
-5. **Offer a full review** — when the work was more than a trivial edit (a feature, a refactor, several files, a milestone), end by asking whether the user wants a full re-read of all changes. Example:
-   - EN: "Do you want me to re-read all the changes from this task to check they are correct and complete, with nothing extra or missing, and no bugs, logic errors or technical debt? I'll report findings for your confirmation before fixing anything."
-   - VI: "Bạn có muốn em rà lại toàn bộ các thay đổi vừa rồi xem đã đúng, đủ, chuẩn chưa, có thừa/thiếu, có bug, lỗi logic hay nợ kỹ thuật nào không? Em sẽ báo kết quả để bạn xác nhận trước khi sửa."
-
-   If the user agrees, follow the `review-changes` skill when it is installed; otherwise review using the Definition of Done and the checklists in `references/`, report findings with severity, and wait for confirmation before fixing.
+5. **Full review** — the result if one ran, or the one-time offer if the Full Review Policy calls for it at the end. Nothing for small tasks.

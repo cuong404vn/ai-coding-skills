@@ -3,7 +3,7 @@ name: review-changes
 description: Deep self-review of the code changes just made (this task, this session, uncommitted work, a branch or a PR) before calling them done. Checks that the changes are correct, complete and up to standard, with nothing extra or missing, and finds bugs, logic errors, security issues and technical debt, then reports findings for the user to confirm before fixing. Use when the user asks to re-read, double-check, audit or verify recent changes, or accepts an offer to review after a milestone. Also use for Vietnamese requests such as "đọc lại toàn bộ update", "rà lại code", "kiểm tra lại xem đã đúng, đủ, chuẩn chưa", "có thừa hay thiếu gì không", "có bug, lỗi logic, nợ kỹ thuật nào không", "review lại thay đổi", "soát lại trước khi commit".
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Review Changes
@@ -14,6 +14,7 @@ Reply in the user's language.
 
 ## Rules
 
+- **Only on request.** Start a full review only when the user asks for it or has agreed to it (at the start of the task or when offered at the end). Never start one on your own, and do not run it for small changes unless asked.
 - **Read, don't assume.** Open every changed file in full, plus the code that calls it or is called by it. Do not review from memory of what you intended to write.
 - **Report before fixing.** Do not change code during the review. Fix only after the user confirms which findings to fix (the user may say "fix all").
 - **No invented problems.** Every finding needs a concrete location and a reason. If unsure, label it "needs confirmation" and say what would confirm it.

@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-03
+
+### Changed
+- Full review is never auto-run. `project-standards` now sizes each task (small / medium / large) and, for medium or large work only, asks **once** — at the start when planning, or at the end if not asked earlier. A "yes" at the start means the review runs when the code is done without asking again.
+- Projects can set a standing policy in `AGENTS.md`: `ask` (default), `always for medium/large`, or `never`.
+- The pre-report self-check is now a quick glance over the diff, not a re-read.
+- `review-changes` starts only on request or after the user agrees.
+
 ## [1.2.0] - 2026-12-03
 
 ### Changed

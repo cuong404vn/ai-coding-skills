@@ -43,7 +43,7 @@ Sẽ còn thêm nhiều skill nữa, xem [Lộ trình](#lộ-trình).
 | Người sau vào phải hỏi lại mọi thứ | `README`, `AGENTS.md`, `PROJECT_RULES.md`, ADR luôn được cập nhật |
 | Agent báo "xong" mà chưa chạy gì | Báo cáo trung thực: đã chạy gì, qua gì, chưa kiểm chứng được gì |
 | Agent cứ thế làm theo lời nhắn, kể cả ý tưởng rủi ro | Agent nêu rủi ro, đưa phương án kèm đề xuất, rồi làm theo quyết định của bạn |
-| Bạn phải nhớ nhắn "đọc lại toàn bộ xem đúng đủ chưa" | Xong mỗi mốc, agent tự hỏi có cần rà lại không; `review-changes` báo kết quả để bạn xác nhận |
+| Bạn phải nhớ nhắn "đọc lại toàn bộ xem đúng đủ chưa" | Với thay đổi vừa hoặc lớn, agent hỏi **một lần** (lúc lên kế hoạch hoặc khi xong) có cần rà soát toàn bộ không; việc nhỏ thì không hỏi để khỏi mất thời gian. `review-changes` báo kết quả để bạn xác nhận |
 
 ## Cài đặt
 
