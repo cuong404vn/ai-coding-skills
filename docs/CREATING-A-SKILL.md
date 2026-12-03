@@ -1,0 +1,61 @@
+# Creating a Skill / Tạo skill mới
+
+## 1. Folder / Thư mục
+
+```text
+skills/<skill-name>/
+  SKILL.md              # required / bắt buộc
+  references/*.md       # optional: detail loaded on demand / chi tiết, chỉ đọc khi cần
+  templates/en|vi|shared# optional: files to copy into user projects / file mẫu
+  scripts/              # optional: helper scripts / script hỗ trợ
+```
+
+`<skill-name>`: lowercase letters, digits and hyphens, ≤ 64 characters, **must equal** the `name` in front matter.
+Tên skill: chữ thường, số, dấu gạch ngang, tối đa 64 ký tự, **phải trùng** `name` trong front matter.
+
+## 2. `SKILL.md`
+
+```markdown
+---
+name: my-skill
+description: What it does and WHEN to use it, in one paragraph (≤ 1024 chars). Include trigger phrases in English and Vietnamese.
+license: MIT
+metadata:
+  version: "1.0.0"
+---
+
+# My Skill
+
+Instructions for the agent...
+```
+
+Writing rules / Quy tắc viết:
+
+- **The description decides when the skill fires.** Say what it does and list concrete situations and phrases (EN + VI).
+  Mô tả quyết định khi nào skill được gọi: nêu rõ việc nó làm và các tình huống, cụm từ kích hoạt (Anh + Việt).
+- Write instructions for the agent in **English** (one source of truth, best model performance). Tell the agent to answer in the user's language. Put user-facing templates in both `templates/en/` and `templates/vi/`.
+  Hướng dẫn cho agent viết bằng **tiếng Anh**; dặn agent trả lời theo ngôn ngữ người dùng. File mẫu cho người dùng có cả bản `en` và `vi`.
+- Keep `SKILL.md` under ~300 lines. Move detail to `references/` and link it with a relative path and a sentence on **when** to read it.
+- Use imperative, testable rules ("Run the tests", not "It may be good to consider testing").
+- No personal paths, names, keys, or tool-specific assumptions unless the skill is about that tool.
+- Relative links only; the validator checks they exist.
+
+## 3. Register / Đăng ký
+
+1. Add a plugin entry in `.claude-plugin/marketplace.json` (`source: "./"`, `strict: false`, `skills: ["./skills/<name>"]`) — or add the path to an existing plugin's `skills` list.
+2. Add a row to the Skills table in `README.md` **and** `README.vi.md`.
+3. Add an entry to `CHANGELOG.md`.
+
+## 4. Validate / Kiểm tra
+
+```bash
+node scripts/validate.mjs
+```
+
+Then test for real: install the skill into one tool, give it 3–5 realistic prompts (including Vietnamese ones), and check that it triggers and that the result follows the rules.
+Sau đó thử thật: cài vào một công cụ, đưa 3–5 yêu cầu thực tế (có cả tiếng Việt), kiểm tra skill có được gọi và kết quả có đúng quy tắc không.
+
+## 5. Versioning / Đánh phiên bản
+
+Bump `metadata.version` in `SKILL.md` **and** `version` of the plugin in `marketplace.json` on every release. Claude Code uses the plugin version to decide whether users get the update.
+Mỗi lần phát hành, tăng `metadata.version` trong `SKILL.md` **và** `version` của plugin trong `marketplace.json`. Claude Code dựa vào version để quyết định người dùng có nhận bản mới không.

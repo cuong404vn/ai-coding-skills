@@ -1,0 +1,28 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate.mjs
+      - name: Installer smoke test
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          bash scripts/install.sh --tool all
+          test -f "$HOME/.claude/skills/project-standards/SKILL.md"
+          test -f "$HOME/.agents/skills/project-standards/SKILL.md"
+          test -f "$HOME/.gemini/config/skills/project-standards/SKILL.md"
+          test -f "$HOME/.cursor/skills/project-standards/SKILL.md"

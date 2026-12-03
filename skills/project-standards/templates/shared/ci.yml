@@ -1,0 +1,57 @@
+# GitHub Actions — quality gate on every pull request and push to main.
+# Copy to .github/workflows/ci.yml and keep ONE setup block that matches the stack.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Node / TypeScript ---
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check        # format check -> lint -> typecheck -> test -> build
+      - run: npm audit --audit-level=high
+
+      # --- Python (replace the Node block) ---
+      # - uses: astral-sh/setup-uv@v6
+      # - run: uv sync --locked
+      # - run: uv run ruff format --check .
+      # - run: uv run ruff check .
+      # - run: uv run mypy src
+      # - run: uv run pytest
+      # - run: uvx pip-audit
+
+      # --- Go (replace the Node block) ---
+      # - uses: actions/setup-go@v5
+      #   with: { go-version-file: go.mod }
+      # - run: test -z "$(gofmt -l .)"
+      # - run: go vet ./...
+      # - run: go test ./...
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

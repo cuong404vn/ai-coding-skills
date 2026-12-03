@@ -1,0 +1,35 @@
+# Secrets / Bí mật
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+target/
+coverage/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local data / Dữ liệu cục bộ
+*.sqlite
+*.db
+tmp/
+.tmp/

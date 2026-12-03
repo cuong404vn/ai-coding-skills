@@ -1,0 +1,65 @@
+{
+  "name": "ai-coding-skills",
+  "owner": {
+    "name": "cuong404vn",
+    "url": "https://github.com/cuong404vn"
+  },
+  "metadata": {
+    "description": "Production-grade coding skills for AI agents (Claude Code, Codex, Antigravity, Gemini CLI, Cursor...). English + Tiếng Việt.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "project-standards",
+      "source": "./",
+      "strict": false,
+      "description": "Make any AI coding agent build projects that are easy to maintain, upgrade, debug, secure and hand over — solo or team. Architecture, code style, security, testing, git workflow, docs and quality gates, plus two-way collaboration: it clarifies, proposes and pushes back instead of blindly obeying.",
+      "version": "1.1.0",
+      "author": {
+        "name": "cuong404vn"
+      },
+      "homepage": "https://github.com/cuong404vn/ai-coding-skills",
+      "repository": "https://github.com/cuong404vn/ai-coding-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "architecture",
+        "clean-code",
+        "maintainability",
+        "security",
+        "testing",
+        "git",
+        "code-review",
+        "vietnamese"
+      ],
+      "skills": [
+        "./skills/project-standards"
+      ]
+    },
+    {
+      "name": "review-changes",
+      "source": "./",
+      "strict": false,
+      "description": "Deep self-review of the changes an AI agent just made: correct, complete, nothing extra or missing, no bugs, logic errors, security issues or technical debt. Reports findings with severity and fixes only after you confirm.",
+      "version": "1.0.0",
+      "author": {
+        "name": "cuong404vn"
+      },
+      "homepage": "https://github.com/cuong404vn/ai-coding-skills",
+      "repository": "https://github.com/cuong404vn/ai-coding-skills",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "code-review",
+        "self-review",
+        "bugs",
+        "technical-debt",
+        "quality",
+        "vietnamese"
+      ],
+      "skills": [
+        "./skills/review-changes"
+      ]
+    }
+  ]
+}
