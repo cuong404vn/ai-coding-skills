@@ -55,12 +55,11 @@ In the Claude desktop app: **Settings → Customize → Plugins → Add → Add 
 cuong404vn/ai-coding-skills
 ```
 
-Then install the `project-standards` and `review-changes` plugins. In the CLI:
+Then install the `ai-coding` plugin (it contains every skill in this repo). In the CLI:
 
 ```bash
 /plugin marketplace add cuong404vn/ai-coding-skills
-/plugin install project-standards@ai-coding-skills
-/plugin install review-changes@ai-coding-skills
+/plugin install ai-coding@ai-coding-skills
 ```
 
 Updates: press **Sync** on the marketplace, run `/plugin marketplace update ai-coding-skills`, or turn on auto-update.
@@ -102,7 +101,7 @@ The skill activates automatically when you ask for things like:
 
 For a review, say "re-check all the changes you just made" — or simply answer "yes" when the agent offers one at the end of a task.
 
-You can also call skills directly: `/project-standards`, `/review-changes` in Claude Code; `$project-standards`, `$review-changes` in Codex.
+You can also call skills directly: `/ai-coding:project-standards`, `/ai-coding:review-changes` in Claude Code (type `/ai-coding` and pick from the list); `$project-standards`, `$review-changes` in Codex.
 
 **Tip:** skills load when the agent decides they are relevant. To make the collaboration and review-offer rules apply in *every* session, let `project-standards` generate `AGENTS.md` for your project — tools read that file automatically.
 

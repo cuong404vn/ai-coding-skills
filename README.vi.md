@@ -55,12 +55,11 @@ Trong app Claude desktop: **Cài đặt → Tùy chỉnh → Plugin → Thêm �
 cuong404vn/ai-coding-skills
 ```
 
-Sau đó cài plugin `project-standards` và `review-changes`. Nếu dùng CLI:
+Sau đó cài plugin `ai-coding` (chứa toàn bộ skill trong repo). Nếu dùng CLI:
 
 ```bash
 /plugin marketplace add cuong404vn/ai-coding-skills
-/plugin install project-standards@ai-coding-skills
-/plugin install review-changes@ai-coding-skills
+/plugin install ai-coding@ai-coding-skills
 ```
 
 Cập nhật: bấm **Đồng bộ** ở marketplace, hoặc chạy `/plugin marketplace update ai-coding-skills`, hoặc bật tự động cập nhật.
@@ -102,7 +101,7 @@ Skill tự kích hoạt khi bạn yêu cầu những việc như:
 
 Muốn rà soát thì nhắn "đọc lại toàn bộ update xem đã đúng, đủ chưa", hoặc chỉ cần trả lời "có" khi agent hỏi ở cuối mỗi việc.
 
-Bạn cũng có thể gọi trực tiếp: `/project-standards`, `/review-changes` trong Claude Code; `$project-standards`, `$review-changes` trong Codex.
+Bạn cũng có thể gọi trực tiếp: `/ai-coding:project-standards`, `/ai-coding:review-changes` trong Claude Code (gõ `/ai-coding` rồi chọn trong danh sách); `$project-standards`, `$review-changes` trong Codex.
 
 **Mẹo:** skill chỉ được nạp khi agent thấy liên quan. Để quy tắc trao đổi hai chiều và hỏi rà soát áp dụng ở *mọi* phiên làm việc, hãy để `project-standards` tạo file `AGENTS.md` cho dự án, vì các công cụ tự động đọc file này.
 

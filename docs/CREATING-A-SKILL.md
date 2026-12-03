@@ -42,7 +42,8 @@ Writing rules / Quy tắc viết:
 
 ## 3. Register / Đăng ký
 
-1. Add a plugin entry in `.claude-plugin/marketplace.json` (`source: "./"`, `strict: false`, `skills: ["./skills/<name>"]`) — or add the path to an existing plugin's `skills` list.
+1. Add `"./skills/<name>"` to the `skills` list of the `ai-coding` plugin in `.claude-plugin/marketplace.json`, so everyone who installed it gets the new skill on the next sync. Create a separate plugin only for a bundle that users should be able to install on its own.
+   Thêm `"./skills/<tên>"` vào danh sách `skills` của plugin `ai-coding`, để ai đã cài sẽ nhận skill mới ở lần đồng bộ tiếp theo.
 2. Add a row to the Skills table in `README.md` **and** `README.vi.md`.
 3. Add an entry to `CHANGELOG.md`.
 
@@ -57,5 +58,5 @@ Sau đó thử thật: cài vào một công cụ, đưa 3–5 yêu cầu thực
 
 ## 5. Versioning / Đánh phiên bản
 
-Bump `metadata.version` in `SKILL.md` **and** `version` of the plugin in `marketplace.json` on every release. Claude Code uses the plugin version to decide whether users get the update.
-Mỗi lần phát hành, tăng `metadata.version` trong `SKILL.md` **và** `version` của plugin trong `marketplace.json`. Claude Code dựa vào version để quyết định người dùng có nhận bản mới không.
+On every release, bump `metadata.version` in each changed `SKILL.md` **and** the `ai-coding` plugin `version` (plus `metadata.version`) in `marketplace.json`. Claude Code uses the plugin version to decide whether users get the update.
+Mỗi lần phát hành, tăng `metadata.version` trong `SKILL.md` đã sửa **và** `version` của plugin `ai-coding` (cùng `metadata.version`) trong `marketplace.json`. Claude Code dựa vào version của plugin để quyết định người dùng có nhận bản mới không.

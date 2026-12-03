@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
+### Changed
+- **Breaking for Claude Code users:** the `project-standards` and `review-changes` plugins are merged into one plugin, `ai-coding`. Uninstall the old plugins, sync the marketplace and install `ai-coding@ai-coding-skills`. Skills are now called as `/ai-coding:project-standards` and `/ai-coding:review-changes`. Other tools are unaffected.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added
