@@ -28,6 +28,7 @@ Các skill ở đây trao cho agent bộ quy tắc mà một đội kỹ sư t�
 | Skill | Chức năng |
 |---|---|
 | [`project-standards`](skills/project-standards/SKILL.md) | Kiến trúc, cấu trúc thư mục, quy tắc phụ thuộc, cách viết code, checklist bảo mật, test, quy trình git (cá nhân và nhóm), tài liệu, cổng chất lượng và CI. Biến agent thành **người cộng sự trao đổi hai chiều**: biết hỏi lại, đề xuất và phản biện khi cần. Tạo sẵn `AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md`, README, CONTRIBUTING, mẫu ADR và mẫu PR bằng **tiếng Anh hoặc tiếng Việt**. |
+| [`phased-plan`](skills/phased-plan/SKILL.md) | Cho dự án lớn và bản cập nhật lớn: trao đổi yêu cầu với bạn, viết file kế hoạch chia theo phase kèm tiêu chí hoàn thành, rồi làm **từng phase một**, cập nhật file kế hoạch và dừng lại chờ bạn đồng ý trước khi sang phase tiếp. Phiên sau mở lại vẫn làm tiếp được. |
 | [`review-changes`](skills/review-changes/SKILL.md) | Tự rà soát sâu những gì agent vừa thay đổi: đúng, đủ, chuẩn, không thừa, không thiếu, không có bug, lỗi logic, lỗ hổng bảo mật hay nợ kỹ thuật. Báo kết quả theo mức độ nghiêm trọng và **chỉ sửa sau khi bạn xác nhận**. |
 
 Sẽ còn thêm nhiều skill nữa, xem [Lộ trình](#lộ-trình).
@@ -42,6 +43,8 @@ Sẽ còn thêm nhiều skill nữa, xem [Lộ trình](#lộ-trình).
 | Sửa bug xong một thời gian bug quay lại | Viết test tái hiện lỗi trước, rồi mới sửa |
 | Người sau vào phải hỏi lại mọi thứ | `README`, `AGENTS.md`, `PROJECT_RULES.md`, ADR luôn được cập nhật |
 | Agent báo "xong" mà chưa chạy gì | Báo cáo trung thực: đã chạy gì, qua gì, chưa kiểm chứng được gì |
+| Agent sửa code theo phỏng đoán của bạn về lỗi, rồi làm hỏng chỗ khác | Agent đọc code thật trước, xác nhận (hoặc chỉ ra) đúng nguyên nhân, chờ bạn đồng ý mới sửa |
+| Dự án lớn làm một lèo, lỗi chồng lỗi | Có file kế hoạch được duyệt, làm và kiểm tra xong từng phase một |
 | Agent cứ thế làm theo lời nhắn, kể cả ý tưởng rủi ro | Agent nêu rủi ro, đưa phương án kèm đề xuất, rồi làm theo quyết định của bạn |
 | Bạn phải nhớ nhắn "đọc lại toàn bộ xem đúng đủ chưa" | Với thay đổi vừa hoặc lớn, agent hỏi **một lần** (lúc lên kế hoạch hoặc khi xong) có cần rà soát toàn bộ không; việc nhỏ thì không hỏi để khỏi mất thời gian. `review-changes` báo kết quả để bạn xác nhận |
 
@@ -121,6 +124,7 @@ docs/                             # công cụ được hỗ trợ, cách viết
 
 - [x] `project-standards`: chuẩn kỹ thuật cho mọi dự án
 - [x] `review-changes`: tự rà soát thay đổi vừa làm, phân mức độ nghiêm trọng
+- [x] `phased-plan`: file kế hoạch chia phase cho việc lớn
 - [ ] `code-review`: review pull request của người khác
 - [ ] `security-audit`: kiểm tra bảo mật sâu theo OWASP và sửa lỗi
 - [ ] `release-manager`: đánh phiên bản, changelog, ghi chú phát hành

@@ -6,15 +6,15 @@
   },
   "metadata": {
     "description": "Production-grade coding skills for AI agents (Claude Code, Codex, Antigravity, Gemini CLI, Cursor...). English + Tiếng Việt.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "ai-coding",
       "source": "./",
       "strict": false,
-      "description": "Make your AI coding agent work like a senior engineer: maintainable architecture, security, testing, git workflow, docs and quality gates; two-way collaboration that clarifies, proposes and pushes back; and, for medium or large changes, an on-request deep self-review — never auto-run. English + Tiếng Việt.",
-      "version": "1.3.0",
+      "description": "Make your AI coding agent work like a senior engineer: maintainable architecture, security, testing, git, docs and quality gates; reads and confirms before changing existing code; plans large work in phases with a plan file; collaborates two-way instead of blindly obeying; and runs a deep self-review of medium or large changes on request. English + Tiếng Việt.",
+      "version": "1.4.0",
       "author": {
         "name": "cuong404vn"
       },
@@ -32,10 +32,13 @@
         "code-review",
         "self-review",
         "technical-debt",
+        "planning",
+        "phases",
         "vietnamese"
       ],
       "skills": [
         "./skills/project-standards",
+        "./skills/phased-plan",
         "./skills/review-changes"
       ]
     }

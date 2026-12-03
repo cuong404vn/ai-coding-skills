@@ -1,9 +1,9 @@
 ---
 name: project-standards
-description: Engineering standards that make any software project easy to maintain, upgrade, debug, secure and hand over to another developer, for solo or team work, in any language. Makes the agent a two-way collaborator that clarifies, proposes and pushes back when needed, and asks once (never auto-runs) whether to do a full self-review of medium or large changes. Use when starting a new project or app, scaffolding structure, adding a feature, fixing a bug, refactoring, reviewing code or architecture, setting up git workflow, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README, CONTRIBUTING), or hardening security. Also use for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm". Apply the language's and framework's own idioms instead of forcing one universal pattern.
+description: Engineering standards that make any project easy to maintain, upgrade, debug, secure and hand over, solo or team, in any language. The agent reads existing code and confirms the problem before changing it, plans large work in phases, acts as a two-way collaborator that clarifies and pushes back, and asks once before a full review of medium or large changes. Use when starting a project or app, adding a feature, fixing a bug, refactoring, reviewing code or architecture, setting up git, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README) or hardening security. Also for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "fix bug", "update tính năng", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm".
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Project Standards
@@ -28,6 +28,30 @@ Use the least structure that keeps change local. Avoid both a fast pile of hidde
 5. **Verify, then report honestly.** Run the project's format, lint, type-check, test and build commands. Report what passed, what failed (with output), and what you could not check. Never call unverified work done.
 6. **Do not weaken checks to pass.** Never delete or loosen tests, disable lint rules, or add `any`/ignore comments just to turn things green.
 7. **Do not commit or push unless asked.** When asked, follow the commit convention in `references/git-workflow.md`.
+8. **Confirm before changing existing code.** Any update, fix or change to code that already exists starts by reading that code and confirming the problem with the user. See below.
+
+## Confirm Before Changing Existing Code
+
+The user's description of a bug or a change is a starting point, not a fact. Before editing any existing code:
+
+1. **Read the real code** involved: the files named, their callers and callees, related config, data and tests. Reproduce the bug or observe the current behavior when practical (run it, run the test, read the logs).
+2. **Confirm or correct the diagnosis.** Decide which case applies:
+   - ✅ **Confirmed** — the problem is as described; you found the cause at `file:line`.
+   - ⚠️ **Partly / different** — the symptom is real but the cause or the right fix is different from what the user assumed.
+   - ❌ **Not reproduced** — the code already does what is asked, or the bug cannot be found; say what you checked.
+3. **Report and wait.** In a few lines: what you found (with locations), the cause, the change you propose (files, approach, risks, tests), and any side effects on other features. Then **wait for the user's confirmation** before editing.
+4. **Then implement** exactly what was confirmed. If you discover something new while implementing that changes the plan, stop and report again.
+
+Exceptions — proceed without waiting only when:
+- the user explicitly says to go ahead without confirming ("làm luôn", "just do it", "no need to ask");
+- the project's `AGENTS.md` sets `Confirm before change: medium/large only` and the change is small;
+- the task is new code in a brand-new project or file with no existing behavior to break.
+
+Even then, still read the code first, and state what you found in the report.
+
+## Large Work: Plan in Phases
+
+For a new project, a large feature, a rewrite or a migration, do not build it in one pass. Discuss, write a phase-by-phase plan file, get it approved, and deliver one phase at a time, stopping between phases. Follow the `phased-plan` skill if it is installed; otherwise apply the same approach (plan file in `docs/plans/`, acceptance criteria per phase, update the file after each phase).
 
 ## Two-Way Collaboration
 
@@ -170,23 +194,24 @@ Distinguish honestly between a rule that is **written down**, one that is **auto
 
 ### New project
 1. Confirm goal, stack, solo/team, data sensitivity (Step 1).
-2. Write a 10–20 line architecture brief (capabilities, boundaries, adapters, extension points) and show it before big implementation.
+2. Write a 10–20 line architecture brief (capabilities, boundaries, adapters, extension points) and show it before big implementation. For a large project, turn it into a phased plan file (see Large Work: Plan in Phases).
 3. Scaffold the layout, config loading, error/logging primitives, quality gate, `.gitignore`, `.env.example`.
 4. Create `README.md`, `AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md` from templates, filled with real commands and paths.
 5. Build one thin vertical slice end to end (UI/route → use case → adapter → test) to prove the structure.
 6. Run the quality gate and report.
 
 ### Add a feature
-1. Find the owning feature module, or create one with a clear public surface.
-2. Define its inputs, outputs, errors and data effects before coding.
+1. Read the existing code the feature touches; find the owning feature module, or create one with a clear public surface.
+2. Define its inputs, outputs, errors and data effects; report the approach and the files you will change, and wait for confirmation (Confirm Before Changing Existing Code).
 3. Extend through an existing registry/strategy if one exists; do not grow `if/switch` chains in generic code.
 4. Add tests, update docs and `CHANGELOG.md`, run the gate.
 
 ### Fix a bug
-1. Reproduce it; find the root cause, not the symptom.
-2. Write a failing regression test at the owning boundary.
-3. Apply the smallest correct fix; no unrelated restructuring.
-4. Run the gate; report cause, fix and test.
+1. Read the code and reproduce the bug; find the root cause, not the symptom.
+2. Report: confirmed / different / not reproduced, the cause with `file:line`, and the proposed fix. Wait for confirmation.
+3. Write a failing regression test at the owning boundary.
+4. Apply the smallest correct fix; no unrelated restructuring.
+5. Run the gate; report cause, fix and test.
 
 ### Refactor
 1. Record a behavior baseline (tests, outputs). Add tests first if coverage is missing.

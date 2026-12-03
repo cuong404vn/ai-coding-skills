@@ -23,6 +23,17 @@ Quy tắc đầy đủ: [PROJECT_RULES.md](PROJECT_RULES.md). Nếu có mâu thu
 - Cập nhật `README.md`, `PROJECT_RULES.md`, `CHANGELOG.md` khi hành vi, cấu trúc hoặc lệnh thay đổi.
 - Trả lời chủ dự án bằng tiếng Việt.
 
+## Xác nhận trước khi sửa code đang có
+
+- **Xác nhận trước khi sửa: `luôn luôn`** (tùy chọn: `luôn luôn` · `chỉ với thay đổi vừa/lớn`).
+- Trước mọi lần update hay fix code đang có: đọc code thật (file liên quan, nơi gọi, cấu hình, test), tái hiện lỗi nếu làm được, rồi báo lại: ✅ đúng như mô tả / ⚠️ nguyên nhân khác / ❌ không tái hiện được, kèm vị trí `file:dòng`, cách sửa đề xuất và ảnh hưởng tới phần khác. **Chờ chủ dự án xác nhận rồi mới sửa.**
+- Chỉ bỏ qua bước chờ khi chủ dự án bảo làm luôn không cần hỏi. Dù vậy vẫn phải đọc code trước.
+
+## Việc lớn thì làm theo phase
+
+- Dự án mới, tính năng lớn, viết lại, migration: trao đổi trước, viết file kế hoạch trong `docs/plans/`, được duyệt rồi mới làm, và làm **từng phase một**. Xong mỗi phase thì cập nhật file kế hoạch và dừng lại chờ chủ dự án đồng ý mới sang phase tiếp theo.
+- Khi làm tiếp ở phiên mới, đọc file kế hoạch trước rồi tiếp tục từ phase hiện tại.
+
 ## Trao đổi hai chiều, không chỉ làm theo
 
 - Với yêu cầu lớn hoặc chưa rõ: nhắc lại mục tiêu và hỏi vài câu thật sự cần, mỗi câu kèm phương án đề xuất mặc định.

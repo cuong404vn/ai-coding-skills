@@ -28,6 +28,7 @@ These skills give the agent the same playbook a good engineering team uses, so *
 | Skill | What it does |
 |---|---|
 | [`project-standards`](skills/project-standards/SKILL.md) | Architecture, folder layout, dependency rules, code style, security checklist, testing, git workflow (solo and team), documentation, quality gates and CI. Turns the agent into a **two-way collaborator** that clarifies, proposes and pushes back when it matters. Generates `AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md`, README, CONTRIBUTING, ADR and PR templates in **English or Vietnamese**. |
+| [`phased-plan`](skills/phased-plan/SKILL.md) | For large projects and big updates: discusses requirements with you, writes a plan file split into phases with acceptance criteria, then builds **one phase at a time**, updating the plan and stopping for your go-ahead before the next phase. Resumable across sessions. |
 | [`review-changes`](skills/review-changes/SKILL.md) | Deep self-review of what the agent just changed: correct, complete, up to standard, nothing extra or missing, no bugs, logic errors, security issues or technical debt. Reports findings by severity and **fixes only after you confirm**. |
 
 More skills are coming — see the [Roadmap](#roadmap).
@@ -42,6 +43,8 @@ More skills are coming — see the [Roadmap](#roadmap).
 | Bug fixed, comes back later | Failing regression test first, then the fix |
 | Next developer has to ask everything | `README`, `AGENTS.md`, `PROJECT_RULES.md`, ADRs kept up to date |
 | Agent says "done" without running anything | Honest report: what ran, what passed, what was not verified |
+| Agent edits code based on your guess of the bug and breaks something else | Agent reads the real code first, confirms (or corrects) the cause, and waits for your OK before changing it |
+| Big project built in one go, errors pile up | Agreed plan file, built and verified one phase at a time |
 | Agent silently does whatever you typed, even a risky idea | Agent flags risks, offers options with a recommendation, then follows your decision |
 | You must remember to ask "re-check everything" | For medium or large changes the agent asks **once** (when planning or when done) whether to run a full review; small changes are never slowed down. `review-changes` reports findings for your confirmation |
 
@@ -121,6 +124,7 @@ docs/                             # tool support, how to write a skill
 
 - [x] `project-standards` — engineering standards for any project
 - [x] `review-changes` — self-review of recent changes with severity levels
+- [x] `phased-plan` — phase-by-phase plan file for large work
 - [ ] `code-review` — review other people's pull requests
 - [ ] `security-audit` — deeper OWASP-based audit and fixes
 - [ ] `release-manager` — versioning, changelog, release notes

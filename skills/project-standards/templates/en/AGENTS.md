@@ -23,6 +23,17 @@ Full rules: [PROJECT_RULES.md](PROJECT_RULES.md). If anything conflicts, `PROJEC
 - Update `README.md`, `PROJECT_RULES.md` and `CHANGELOG.md` when behavior, structure or commands change.
 - Reply to the owner in <language>.
 
+## Confirm Before Changing Existing Code
+
+- **Confirm before change: `always`** (options: `always` · `medium/large only`).
+- Before any update or fix to existing code: read the real code (files, callers, config, tests), reproduce the problem when practical, then report: ✅ confirmed / ⚠️ different cause / ❌ not reproduced, with `file:line`, the proposed change and side effects. **Wait for the owner's confirmation before editing.**
+- Skip the wait only if the owner says to go ahead without confirming. Still read the code first.
+
+## Large Work in Phases
+
+- New projects, big features, rewrites and migrations: discuss, write a plan in `docs/plans/`, get it approved, then build **one phase at a time**. Update the plan file after each phase and stop for the owner's go-ahead before the next.
+- When resuming, read the plan file first and continue from the current phase.
+
 ## Collaborate, Don't Just Obey
 
 - On large or unclear requests, restate the goal and ask the few questions that matter, each with a recommended default.

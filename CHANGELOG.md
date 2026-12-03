@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-03
+
+### Added
+- `phased-plan` skill: discuss large work, write a plan file in `docs/plans/` split into phases with acceptance criteria, build one phase at a time, update the plan after each phase and stop for approval before the next. Resumable across sessions. EN/VI plan templates.
+- `project-standards`: "Confirm Before Changing Existing Code" — read the real code, reproduce, report confirmed / different / not reproduced with locations and the proposed change, and wait for confirmation before editing.
+- `project-standards`: "Large Work: Plan in Phases" section linking to `phased-plan`.
+- `AGENTS.md` templates (EN/VI): confirm-before-change policy (`always` / `medium/large only`) and phased work rules.
+
+### Changed
+- Bug-fix and feature playbooks now include the read-and-confirm step.
+
 ## [1.3.0] - 2026-12-03
 
 ### Changed
