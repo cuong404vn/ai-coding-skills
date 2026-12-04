@@ -31,8 +31,8 @@ Instructions for the agent...
 
 Writing rules / Quy tắc viết:
 
-- **The description decides when the skill fires.** Say what it does and list concrete situations and phrases (EN + VI).
-  Mô tả quyết định khi nào skill được gọi: nêu rõ việc nó làm và các tình huống, cụm từ kích hoạt (Anh + Việt).
+- **The description decides when the skill fires.** Start with "Use when…", list concrete situations, symptoms and phrases (EN + VI). **Do not summarize the workflow** in the description: agents tend to follow the summary and skip the body. Steps belong in the body.
+  Mô tả quyết định khi nào skill được gọi: bắt đầu bằng "Use when…", liệt kê tình huống và cụm từ kích hoạt (Anh + Việt). **Không tóm tắt quy trình** trong mô tả, vì agent dễ làm theo bản tóm tắt mà bỏ qua nội dung chính.
 - Write instructions for the agent in **English** (one source of truth, best model performance). Tell the agent to answer in the user's language. Put user-facing templates in both `templates/en/` and `templates/vi/`.
   Hướng dẫn cho agent viết bằng **tiếng Anh**; dặn agent trả lời theo ngôn ngữ người dùng. File mẫu cho người dùng có cả bản `en` và `vi`.
 - Keep `SKILL.md` under ~300 lines. Move detail to `references/` and link it with a relative path and a sentence on **when** to read it.

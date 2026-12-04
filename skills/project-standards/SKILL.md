@@ -1,9 +1,9 @@
 ---
 name: project-standards
-description: Engineering standards that make any project easy to maintain, upgrade, debug, secure and hand over, solo or team, in any language. The agent reads existing code and confirms the problem before changing it, plans large work in phases, acts as a two-way collaborator that clarifies and pushes back, and asks once before a full review of medium or large changes. Use when starting a project or app, adding a feature, fixing a bug, refactoring, reviewing code or architecture, setting up git, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README) or hardening security. Also for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "fix bug", "update tính năng", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm".
+description: Use when starting a new project or app, adding a feature, fixing a bug, updating or refactoring existing code, reviewing code or architecture, setting up git workflow, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README, CONTRIBUTING) or hardening security, in any language or framework, solo or in a team. Also use for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "fix bug", "update tính năng", "thêm tính năng", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm".
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Project Standards
@@ -25,7 +25,7 @@ Use the least structure that keeps change local. Avoid both a fast pile of hidde
 2. **Stay in scope.** Change only what the task needs. Note unrelated problems in your report instead of fixing them silently.
 3. **Never hard-code or print secrets.** Keys, tokens, passwords and personal data go in environment/config, never in code, logs, commits, or your replies.
 4. **Ask before anything large or irreversible:** new architecture, new major dependency, deleting or migrating data, breaking a public contract, force-pushing, rewriting history.
-5. **Verify, then report honestly.** Run the project's format, lint, type-check, test and build commands. Report what passed, what failed (with output), and what you could not check. Never call unverified work done.
+5. **Verify, then report honestly.** Run the project's format, lint, type-check, test and build commands. Report what passed, what failed (with output), and what you could not check. Never call unverified work done — every claim needs the evidence listed in "Evidence Before Claims".
 6. **Do not weaken checks to pass.** Never delete or loosen tests, disable lint rules, or add `any`/ignore comments just to turn things green.
 7. **Do not commit or push unless asked.** When asked, follow the commit convention in `references/git-workflow.md`.
 8. **Confirm before changing existing code.** Any update, fix or change to code that already exists starts by reading that code and confirming the problem with the user. See below.
@@ -207,6 +207,7 @@ Distinguish honestly between a rule that is **written down**, one that is **auto
 4. Add tests, update docs and `CHANGELOG.md`, run the gate.
 
 ### Fix a bug
+Systematic method, including what to do when fixes keep failing: [references/debugging.md](references/debugging.md).
 1. Read the code and reproduce the bug; find the root cause, not the symptom.
 2. Report: confirmed / different / not reproduced, the cause with `file:line`, and the proposed fix. Wait for confirmation.
 3. Write a failing regression test at the owning boundary.
@@ -225,6 +226,21 @@ Report concrete problems ranked by risk and cost of change: security holes, data
 1. Do not restructure everything at once. Document the current reality first in `PROJECT_RULES.md`.
 2. Add the quality gate and `AGENTS.md` / `CLAUDE.md` immediately — they are cheap and prevent new damage.
 3. Apply the layout rules to new code; migrate old areas only when they are being changed anyway, or in planned refactor phases the user approves.
+
+## Evidence Before Claims
+
+Before saying something works, have the proof in this session's output — not memory, not expectation:
+
+| Claim | Required evidence |
+|---|---|
+| "Tests pass" | The test command's output from this run, showing the number passed and zero failures |
+| "Build / lint / type check is clean" | That command's output from this run |
+| "Bug fixed" | The original reproduction re-run and now behaving correctly, plus a regression test that failed before the fix |
+| "Feature works" | The behavior exercised (command, request, UI action) and its observed result |
+| "Requirements met" | Each requirement listed and checked off against the change |
+| "No regressions" | The full test suite run, not only the new tests |
+
+Words like "should work", "probably", "seems fine" mean the evidence is missing: get it or report the item as not verified. If a check fails for reasons unrelated to your change, report it anyway.
 
 ## Definition of Done
 

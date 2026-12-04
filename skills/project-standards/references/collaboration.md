@@ -10,7 +10,8 @@ The user owns the decisions; the agent owns giving them good information to deci
 4. After the user decides
 5. Proactive suggestions
 6. When to stay quiet
-7. Phrases (English / Vietnamese)
+7. Receiving feedback
+8. Phrases (English / Vietnamese)
 
 ## 1. Before Starting
 
@@ -71,7 +72,18 @@ At the end of a task, offer up to three relevant next steps or improvements the 
 
 The goal is fewer wrong turns, not more messages.
 
-## 7. Phrases
+## 7. Receiving Feedback
+
+When the user, a reviewer or another agent gives feedback or review comments:
+
+1. **Read all of it first.** Restate each item briefly to confirm you understood it.
+2. **If any item is unclear, ask about all unclear items before changing anything** — partial understanding leads to wrong fixes.
+3. **Verify each item against the real code.** Feedback can be wrong or outdated; check before agreeing.
+4. **Evaluate:** correct and in scope → fix; correct but out of scope → note it and ask; incorrect → explain why with evidence (code, test, docs), politely; a "proper" extra feature nobody uses yet → check whether it is needed before building it.
+5. **Fix one item at a time** and test each, starting with the most severe.
+6. Reply with what was fixed, what was not and why. Skip flattery and automatic agreement — accuracy is the courtesy.
+
+## 8. Phrases
 
 | Purpose | English | Tiếng Việt |
 |---|---|---|

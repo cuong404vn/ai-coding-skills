@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
+### Added
+- `ui-design` skill: discovery for new products (platform, stack, users, surface types, brand, usage scene, languages), 2–3 design directions with a recommendation, optional **HTML style previews** with a comparison page, capturing an existing app's style into `DESIGN.md`, resolving inconsistent screens with the user, and building with tokens, full states, accessibility and purposeful motion. References: discovery, design-md, visual-system, components-states, motion, anti-patterns, platforms, previews. `DESIGN.md` templates in EN/VI.
+- `ui-review` skill: on-request UI review in four modes (quick check, full audit scored /24, stress test, motion review), evidence-based findings with P0–P3 severity, coverage report, fixes only after confirmation. References: checklist, heuristics, stress-test. Report templates in EN/VI.
+- `project-standards` 1.4.0: "Evidence Before Claims" table, `references/debugging.md` (stop after three failed fixes and discuss), stricter testing rules, "Receiving Feedback" in collaboration.
+- `phased-plan` 1.1.0: exact files and interfaces per phase, global constraints, review focus, plan self-review, judgment-call log, progress log with commits and test results.
+- `review-changes` 1.2.0: requirements pass before quality pass, severity by user impact, "not judged / cannot verify" section, full test suite runs.
+- `CREDITS.md` acknowledging the open-source projects whose ideas informed these skills.
+
+### Changed
+- Skill descriptions rewritten as "Use when…" triggers without workflow summaries; `docs/CREATING-A-SKILL.md` documents the rule.
+- `AGENTS.md` templates: UI work follows `DESIGN.md`.
+
 ## [1.4.0] - 2026-12-03
 
 ### Added

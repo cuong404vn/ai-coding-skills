@@ -1,9 +1,9 @@
 ---
 name: review-changes
-description: Deep self-review of the code changes just made (this task, this session, uncommitted work, a branch or a PR) before calling them done. Checks that the changes are correct, complete and up to standard, with nothing extra or missing, and finds bugs, logic errors, security issues and technical debt, then reports findings for the user to confirm before fixing. Use when the user asks to re-read, double-check, audit or verify recent changes, or accepts an offer to review after a milestone. Also use for Vietnamese requests such as "đọc lại toàn bộ update", "rà lại code", "kiểm tra lại xem đã đúng, đủ, chuẩn chưa", "có thừa hay thiếu gì không", "có bug, lỗi logic, nợ kỹ thuật nào không", "review lại thay đổi", "soát lại trước khi commit".
+description: Use when the user asks to re-read, double-check, audit or verify code changes that were just made, whether in this task, this session, uncommitted work, a branch or a pull request, for correctness, completeness, bugs, logic errors, security or technical debt; or when the user accepts an offer to review finished work. Also use for Vietnamese requests such as "đọc lại toàn bộ update", "rà lại code", "kiểm tra lại xem đã đúng, đủ, chuẩn chưa", "có thừa hay thiếu gì không", "có bug, lỗi logic, nợ kỹ thuật nào không", "review lại thay đổi", "soát lại trước khi commit".
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Review Changes
@@ -20,6 +20,9 @@ Reply in the user's language.
 - **No invented problems.** Every finding needs a concrete location and a reason. If unsure, label it "needs confirmation" and say what would confirm it.
 - **No padding.** If something is fine, say it is fine. Do not lower the bar to produce findings, and do not hide findings to look finished.
 - **Stay in scope.** Review the changes and their direct impact. Unrelated old problems go in a separate short "Outside scope" note.
+- **Grade by user impact.** Severity is what a real user or the business would suffer if this shipped — not whether the request happened to mention it. Silence in the requirements is not permission for a bug.
+- **Reasons are claims, not excuses.** Comments or earlier explanations such as "kept simple on purpose" or "edge case unlikely" do not lower a finding's severity; judge the code.
+- **Say what you could not check.** Mark findings that cannot be confirmed from the code and available tools as "cannot verify", and list anything you deliberately set aside.
 
 ## Step 1 — Define the Scope
 
@@ -36,9 +39,11 @@ State the scope in one line before starting (e.g. "Reviewing 7 files changed for
 
 Re-read the user's original request, later corrections, and agreed decisions in the conversation, plus project rules (`AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md`). Write down a short checklist of what was supposed to be delivered. This is the yardstick for "correct" and "complete".
 
-## Step 3 — Review Every Change Against the Checklist
+## Step 3 — Review in Two Passes
 
-Go file by file, then look at the change as a whole. Use [references/checklist.md](references/checklist.md) for the detailed questions in each category:
+**Pass 1 — Requirements.** Compare the change with the checklist from Step 2, item by item: what is **missing**, what is **extra** (built but not asked for), and what was **misunderstood** (built, but not what was meant). Do this before judging code quality — well-written code that solves the wrong problem is still wrong.
+
+**Pass 2 — Quality.** Go file by file, then look at the change as a whole. Use [references/checklist.md](references/checklist.md) for the detailed questions in each category:
 
 | Category | Question |
 |---|---|
@@ -54,7 +59,7 @@ Go file by file, then look at the change as a whole. Use [references/checklist.m
 
 ## Step 4 — Run the Checks
 
-Run the project's format, lint, type-check, test and build commands (see `AGENTS.md`/`README`). If a relevant path has no test, say so. Record each command and its result. A check that cannot run is "not verified", never "passed".
+Run the project's format, lint, type-check, build and the **full** test suite (see `AGENTS.md`/`README`), not only tests for the changed files. If a relevant path has no test, say so. Record each command and its result. A check that cannot run is "not verified", never "passed".
 
 When practical, exercise the changed behavior directly (run the CLI, call the endpoint, open the page) and note what you observed.
 
@@ -67,21 +72,25 @@ Use this structure (in the user's language):
 
 **Verdict:** <Ready / Ready after fixes / Not ready> — <one-sentence reason>
 
+### Looks good
+- <specific things verified as correct, briefly>
+
 ### Requirements
 | Requirement | Status |
 |---|---|
-| <item> | ✅ done / ⚠️ partial / ❌ missing |
+| <item> | ✅ done / ⚠️ partial / ❌ missing / ↔ misunderstood |
+| <built but not requested> | ➕ extra |
 
 ### Findings
-| # | Severity | Category | Location | Problem | Suggested fix |
-|---|---|---|---|---|---|
-| 1 | Critical | Bug | `src/x.ts:42` | ... | ... |
+| # | Severity | Category | Location | Problem | Impact if shipped | Suggested fix |
+|---|---|---|---|---|---|---|
+| 1 | Critical | Bug | `src/x.ts:42` | ... | ... | ... |
 
 ### Checks
-- `<command>` — passed / failed (key output) / not run (reason)
+- `<command>` — passed (e.g. 142 passed, 0 failed) / failed (key output) / not run (reason)
 
-### Looks good
-- <things verified as correct, briefly>
+### Not judged / cannot verify
+- <item> — <reason: no access to production data, no device, out of scope...>
 
 ### Outside scope (not changed)
 - <unrelated issues noticed, if any>
@@ -100,9 +109,9 @@ Order findings by severity. Keep each row to one or two lines; put long explanat
 
 ## Step 6 — Fix After Confirmation
 
-1. Fix only the confirmed findings, in severity order, in the owning module, with regression tests for bugs.
-2. Re-run all checks.
-3. Report: each finding → fixed / skipped (why); check results; anything still not verified.
+1. Fix only the confirmed findings, in severity order, in the owning module. For each bug, write a regression test that fails before the fix and passes after it.
+2. Re-run all checks, including the full test suite.
+3. Report: each finding → fixed / skipped (why); check results; anything still not verified. Low findings the user did not select are listed as follow-ups, not fixed unasked.
 4. If the fixes were substantial, offer one more quick review pass of the fixes themselves.
 
 ## When There Is Nothing to Review

@@ -5,16 +5,16 @@
     "url": "https://github.com/cuong404vn"
   },
   "metadata": {
-    "description": "Production-grade coding skills for AI agents (Claude Code, Codex, Antigravity, Gemini CLI, Cursor...). English + Tiếng Việt.",
-    "version": "1.4.0"
+    "description": "Production-grade coding and UI skills for AI agents (Claude Code, Codex, Antigravity, Gemini CLI, Cursor...). English + Tiếng Việt.",
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "ai-coding",
       "source": "./",
       "strict": false,
-      "description": "Make your AI coding agent work like a senior engineer: maintainable architecture, security, testing, git, docs and quality gates; reads and confirms before changing existing code; plans large work in phases with a plan file; collaborates two-way instead of blindly obeying; and runs a deep self-review of medium or large changes on request. English + Tiếng Việt.",
-      "version": "1.4.0",
+      "description": "Make your AI coding agent work like a senior engineer and designer: maintainable architecture, security, testing, git and quality gates; confirm-before-change on existing code; phased plans for large work; two-way collaboration; UI design with a DESIGN.md, style options and HTML previews; UI and code reviews on request. English + Tiếng Việt.",
+      "version": "1.5.0",
       "author": {
         "name": "cuong404vn"
       },
@@ -34,12 +34,18 @@
         "technical-debt",
         "planning",
         "phases",
+        "ui",
+        "ui-design",
+        "design-system",
+        "accessibility",
         "vietnamese"
       ],
       "skills": [
         "./skills/project-standards",
         "./skills/phased-plan",
-        "./skills/review-changes"
+        "./skills/review-changes",
+        "./skills/ui-design",
+        "./skills/ui-review"
       ]
     }
   ]

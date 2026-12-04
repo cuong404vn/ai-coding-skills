@@ -2,7 +2,7 @@
 
 # AI Coding Skills
 
-**Giúp AI agent viết code như một kỹ sư lâu năm: dễ bảo trì, an toàn, người khác đọc là làm tiếp được.**
+**Giúp AI agent làm phần mềm như một kỹ sư và nhà thiết kế lâu năm: dễ bảo trì, an toàn, giao diện đồng bộ, người khác đọc là làm tiếp được.**
 
 Skill dùng cho Claude Code · OpenAI Codex · Google Antigravity · Gemini CLI · Cursor · và mọi công cụ hỗ trợ chuẩn mở [Agent Skills](https://agentskills.io).
 
@@ -29,6 +29,8 @@ Các skill ở đây trao cho agent bộ quy tắc mà một đội kỹ sư t�
 |---|---|
 | [`project-standards`](skills/project-standards/SKILL.md) | Kiến trúc, cấu trúc thư mục, quy tắc phụ thuộc, cách viết code, checklist bảo mật, test, quy trình git (cá nhân và nhóm), tài liệu, cổng chất lượng và CI. Biến agent thành **người cộng sự trao đổi hai chiều**: biết hỏi lại, đề xuất và phản biện khi cần. Tạo sẵn `AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md`, README, CONTRIBUTING, mẫu ADR và mẫu PR bằng **tiếng Anh hoặc tiếng Việt**. |
 | [`phased-plan`](skills/phased-plan/SKILL.md) | Cho dự án lớn và bản cập nhật lớn: trao đổi yêu cầu với bạn, viết file kế hoạch chia theo phase kèm tiêu chí hoàn thành, rồi làm **từng phase một**, cập nhật file kế hoạch và dừng lại chờ bạn đồng ý trước khi sang phase tiếp. Phiên sau mở lại vẫn làm tiếp được. |
+| [`ui-design`](skills/ui-design/SKILL.md) | Làm và chỉnh giao diện cho website, web app, dashboard, app desktop và mobile. Với sản phẩm mới: hỏi nền tảng, công nghệ, người dùng, phong cách; đề xuất 2–3 hướng và có thể làm **mẫu HTML để bạn mở xem rồi chọn**. Với app có sẵn: học phong cách từ các màn hình khác, ghi vào **`DESIGN.md`** và giữ giao diện mới đồng bộ. Bao gồm token, trạng thái, form, khả năng truy cập, animation và các kiểu UI "trông như AI làm" cần tránh. |
+| [`ui-review`](skills/ui-review/SKILL.md) | Kiểm tra giao diện khi bạn yêu cầu: kiểm tra nhanh, audit đầy đủ (chấm điểm /24 gồm đồng bộ, dễ dùng, khả năng truy cập, responsive, trạng thái, hiệu năng và animation), stress test với dữ liệu xấu nhất, hoặc soát animation. Lỗi nào cũng có bằng chứng, chia mức P0–P3, **chỉ sửa sau khi bạn xác nhận**. |
 | [`review-changes`](skills/review-changes/SKILL.md) | Tự rà soát sâu những gì agent vừa thay đổi: đúng, đủ, chuẩn, không thừa, không thiếu, không có bug, lỗi logic, lỗ hổng bảo mật hay nợ kỹ thuật. Báo kết quả theo mức độ nghiêm trọng và **chỉ sửa sau khi bạn xác nhận**. |
 
 Sẽ còn thêm nhiều skill nữa, xem [Lộ trình](#lộ-trình).
@@ -101,10 +103,12 @@ Skill tự kích hoạt khi bạn yêu cầu những việc như:
 - "Thêm tính năng thanh toán" · "Sửa lỗi này" · "Tách code module này"
 - "Review cấu trúc và bảo mật của dự án"
 - "Thiết lập CI, test và quy tắc dự án cho repo này"
+- "Thiết kế dashboard cho đội bán hàng" · "Thêm tab cài đặt cho đồng bộ với các tab khác"
+- "Làm vài mẫu giao diện cho tôi xem trước khi chọn" · "Kiểm tra giao diện trang này trên điện thoại"
 
 Muốn rà soát thì nhắn "đọc lại toàn bộ update xem đã đúng, đủ chưa", hoặc chỉ cần trả lời "có" khi agent hỏi ở cuối mỗi việc.
 
-Bạn cũng có thể gọi trực tiếp: `/ai-coding:project-standards`, `/ai-coding:review-changes` trong Claude Code (gõ `/ai-coding` rồi chọn trong danh sách); `$project-standards`, `$review-changes` trong Codex.
+Bạn cũng có thể gọi trực tiếp: trong Claude Code gõ `/ai-coding` rồi chọn skill (ví dụ `/ai-coding:ui-design`); trong Codex gõ `$ui-design`, `$review-changes`...
 
 **Mẹo:** skill chỉ được nạp khi agent thấy liên quan. Để quy tắc trao đổi hai chiều và hỏi rà soát áp dụng ở *mọi* phiên làm việc, hãy để `project-standards` tạo file `AGENTS.md` cho dự án, vì các công cụ tự động đọc file này.
 
@@ -117,7 +121,8 @@ skills/<tên-skill>/               # mỗi skill một thư mục (chuẩn Agent
   references/                     #   hướng dẫn chi tiết, chỉ đọc khi cần
   templates/en | vi | shared      #   file mẫu agent chép vào dự án của bạn
 scripts/                          # script cài đặt + kiểm tra
-docs/                             # công cụ được hỗ trợ, cách viết skill
+docs/                             # công cụ được hỗ trợ, cách viết skill, kế hoạch
+CREDITS.md                        # các dự án đã truyền cảm hứng cho bộ skill
 ```
 
 ## Lộ trình
@@ -125,12 +130,18 @@ docs/                             # công cụ được hỗ trợ, cách viết
 - [x] `project-standards`: chuẩn kỹ thuật cho mọi dự án
 - [x] `review-changes`: tự rà soát thay đổi vừa làm, phân mức độ nghiêm trọng
 - [x] `phased-plan`: file kế hoạch chia phase cho việc lớn
+- [x] `ui-design`: làm giao diện với DESIGN.md, đề xuất phong cách và mẫu HTML
+- [x] `ui-review`: audit giao diện, stress test, soát animation
 - [ ] `code-review`: review pull request của người khác
 - [ ] `security-audit`: kiểm tra bảo mật sâu theo OWASP và sửa lỗi
 - [ ] `release-manager`: đánh phiên bản, changelog, ghi chú phát hành
 - [ ] Gói theo stack: Node/React, Python/FastAPI, Tauri, Flutter
 
 Có ý tưởng? [Mở issue](../../issues).
+
+## Ghi nguồn
+
+Các skill được viết mới hoàn toàn, có tham khảo ý tưởng từ một số dự án mã nguồn mở. Xem [CREDITS.md](CREDITS.md).
 
 ## Đóng góp
 

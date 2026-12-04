@@ -21,6 +21,7 @@ Quy tắc đầy đủ: [PROJECT_RULES.md](PROJECT_RULES.md). Nếu có mâu thu
 - Mọi thay đổi hành vi phải thêm hoặc cập nhật test; sửa bug thì bắt đầu bằng một test tái hiện lỗi.
 - Chạy `<lệnh check>` trước khi báo cáo; nếu lỗi thì báo kèm output.
 - Cập nhật `README.md`, `PROJECT_RULES.md`, `CHANGELOG.md` khi hành vi, cấu trúc hoặc lệnh thay đổi.
+- Làm giao diện: đọc và theo `DESIGN.md` (nếu có); chỉ dùng token và quy tắc component trong đó, thêm token mới thì cập nhật `DESIGN.md` trong cùng lần thay đổi.
 - Trả lời chủ dự án bằng tiếng Việt.
 
 ## Xác nhận trước khi sửa code đang có

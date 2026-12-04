@@ -2,7 +2,7 @@
 
 # AI Coding Skills
 
-**Make your AI coding agent write code like a senior engineer — maintainable, secure, and easy to hand over.**
+**Make your AI agent build software like a senior engineer and designer — maintainable, secure, consistent, and easy to hand over.**
 
 Skills for Claude Code · OpenAI Codex · Google Antigravity · Gemini CLI · Cursor · and any tool that supports the open [Agent Skills](https://agentskills.io) format.
 
@@ -29,6 +29,8 @@ These skills give the agent the same playbook a good engineering team uses, so *
 |---|---|
 | [`project-standards`](skills/project-standards/SKILL.md) | Architecture, folder layout, dependency rules, code style, security checklist, testing, git workflow (solo and team), documentation, quality gates and CI. Turns the agent into a **two-way collaborator** that clarifies, proposes and pushes back when it matters. Generates `AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md`, README, CONTRIBUTING, ADR and PR templates in **English or Vietnamese**. |
 | [`phased-plan`](skills/phased-plan/SKILL.md) | For large projects and big updates: discusses requirements with you, writes a plan file split into phases with acceptance criteria, then builds **one phase at a time**, updating the plan and stopping for your go-ahead before the next phase. Resumable across sessions. |
+| [`ui-design`](skills/ui-design/SKILL.md) | Builds and restyles UI for websites, web apps, dashboards, desktop and mobile. For new products it asks about platform, stack, users and style, proposes 2–3 directions and can build **HTML previews you open and pick from**. For existing apps it learns the current style from other screens, records it in a **`DESIGN.md`**, and keeps new UI consistent. Covers tokens, states, forms, accessibility, motion and the generic "AI look" to avoid. |
+| [`ui-review`](skills/ui-review/SKILL.md) | Checks UI on request: quick check, full audit (scored /24 across consistency, usability, accessibility, responsive, states, performance and motion), stress test with worst-case data, or motion review. Evidence for every finding, P0–P3 severity, **fixes only after you confirm**. |
 | [`review-changes`](skills/review-changes/SKILL.md) | Deep self-review of what the agent just changed: correct, complete, up to standard, nothing extra or missing, no bugs, logic errors, security issues or technical debt. Reports findings by severity and **fixes only after you confirm**. |
 
 More skills are coming — see the [Roadmap](#roadmap).
@@ -101,10 +103,12 @@ The skill activates automatically when you ask for things like:
 - "Add a payment feature" · "Fix this bug" · "Refactor this module"
 - "Review this project's structure and security"
 - "Set up CI, tests and project rules for this repo"
+- "Design a dashboard for our sales team" · "Add a settings tab that matches the other tabs"
+- "Show me a few style options before we decide" · "Check this page on mobile"
 
 For a review, say "re-check all the changes you just made" — or simply answer "yes" when the agent offers one at the end of a task.
 
-You can also call skills directly: `/ai-coding:project-standards`, `/ai-coding:review-changes` in Claude Code (type `/ai-coding` and pick from the list); `$project-standards`, `$review-changes` in Codex.
+You can also call skills directly in Claude Code by typing `/ai-coding` and picking one (for example `/ai-coding:ui-design`), or in Codex with `$ui-design`, `$review-changes` and so on.
 
 **Tip:** skills load when the agent decides they are relevant. To make the collaboration and review-offer rules apply in *every* session, let `project-standards` generate `AGENTS.md` for your project — tools read that file automatically.
 
@@ -117,7 +121,8 @@ skills/<skill-name>/              # one folder per skill (Agent Skills format)
   references/                     #   detailed guides, loaded only when needed
   templates/en | vi | shared      #   files the agent copies into your project
 scripts/                          # installers + validator
-docs/                             # tool support, how to write a skill
+docs/                             # tool support, how to write a skill, plans
+CREDITS.md                        # projects whose ideas inspired these skills
 ```
 
 ## Roadmap
@@ -125,12 +130,18 @@ docs/                             # tool support, how to write a skill
 - [x] `project-standards` — engineering standards for any project
 - [x] `review-changes` — self-review of recent changes with severity levels
 - [x] `phased-plan` — phase-by-phase plan file for large work
+- [x] `ui-design` — UI building with DESIGN.md, style options and HTML previews
+- [x] `ui-review` — UI audits, stress tests and motion reviews
 - [ ] `code-review` — review other people's pull requests
 - [ ] `security-audit` — deeper OWASP-based audit and fixes
 - [ ] `release-manager` — versioning, changelog, release notes
 - [ ] Stack packs: Node/React, Python/FastAPI, Tauri, Flutter
 
 Have an idea? [Open an issue](../../issues).
+
+## Credits
+
+These skills are original writing, informed by ideas from several open-source projects. See [CREDITS.md](CREDITS.md).
 
 ## Contributing
 

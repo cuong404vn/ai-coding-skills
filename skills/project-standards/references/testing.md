@@ -24,6 +24,12 @@ Protect behavior at the cheapest layer that can catch the bug.
 - Cover the edges: empty, one, many, max size, invalid input, unauthorized user, timeout, duplicate request.
 - Do not chase 100 % coverage; cover rules that matter and code that has broken before. A coverage threshold in CI is fine to stop it dropping.
 - Never delete, skip or weaken a test to make a change pass. If a test is wrong, fix it and explain why in the report.
+- **Name the break:** before writing a test, say which wrong change in the production code would make it fail. If no realistic change would, the test protects nothing.
+- **Watch it fail first** when practical: a new test that has never failed may not be testing anything.
+- Expected values are written by hand from the requirement, not computed by the same logic under test.
+- Assert on real outcomes, not on the mock itself (a test that only checks "the mock was called" usually proves nothing).
+- Avoid tests that fail only when wording, styling or a constant changes on purpose.
+- Before reporting done, run the **full** test suite, not only the new tests, and report any failure — even ones you did not cause.
 
 ## Test Data
 

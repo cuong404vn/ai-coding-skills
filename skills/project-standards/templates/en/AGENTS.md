@@ -21,6 +21,7 @@ Full rules: [PROJECT_RULES.md](PROJECT_RULES.md). If anything conflicts, `PROJEC
 - Add or update tests for every behavior change; bug fixes start with a failing regression test.
 - Run `<check command>` before reporting; report failures with their output.
 - Update `README.md`, `PROJECT_RULES.md` and `CHANGELOG.md` when behavior, structure or commands change.
+- UI work: read and follow `DESIGN.md` (if present); use only its tokens and component rules, and update it in the same change when adding tokens.
 - Reply to the owner in <language>.
 
 ## Confirm Before Changing Existing Code

@@ -21,7 +21,17 @@
 
 <Short description of the architecture/approach, main modules, data model, integrations. Link to `docs/architecture.md` if it exists.>
 
-## 4. Decisions
+## 4. Global Constraints
+
+<Exact values and rules every phase must respect, written once: versions, limits, naming, data formats, performance budgets.>
+- <e.g. Node 22, PostgreSQL 16; money stored as integer VND; API errors use { code, message }>
+
+## 5. Review Focus
+
+<Inputs or failure modes the requirements imply but no test covers yet; each assigned to a phase.>
+- <e.g. duplicate submission of the same order → Phase 2>
+
+## 6. Decisions
 
 | Date | Decision | Reason |
 |---|---|---|
@@ -29,7 +39,7 @@
 
 **Open questions:** <questions still waiting for an answer>
 
-## 5. Phases
+## 7. Phases
 
 ### Phase 1 — <Name>  ·  ⬜ Not started
 
@@ -39,15 +49,19 @@
 - [ ] <task>
 - [ ] <task>
 
-**Files / modules:** <paths>
+**Files:** <exact paths to create or change>
+
+**Interfaces:** <functions, endpoints, schemas, components this phase uses and provides>
 
 **Acceptance criteria**
 - [ ] <observable, checkable result>
 - [ ] Checks pass: `<check command>`
 
-**Testing:** <tests to add, manual steps>
+**Testing:** <tests to add; commands and expected results, e.g. `npm test` → all pass>
 
 **Risks:** <what could go wrong>
+
+**Judgment calls:** <filled in during the phase: decision · why · cost if wrong>
 
 **Result:** <filled in when done: what was built, check results, deviations, follow-ups>
 
@@ -63,10 +77,10 @@
 
 <same structure>
 
-## 6. Progress Log
+## 8. Progress Log
 
-| Date | Phase | Outcome |
-|---|---|---|
-| YYYY-MM-DD | Plan | Plan approved |
+| Date | Phase | Outcome | Commits | Tests |
+|---|---|---|---|---|
+| YYYY-MM-DD | Plan | Plan approved | — | — |
 
 <!-- Status legend: ⬜ Not started · 🟡 In progress · ✅ Done · ⚠️ Done with issues · ⛔ Blocked -->
