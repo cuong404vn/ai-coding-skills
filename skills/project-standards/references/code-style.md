@@ -50,6 +50,8 @@ These are review signals, not laws:
 - Extract to the module that owns the concept, not to a generic `utils`.
 - Do not create abstractions "for later".
 
+**Simplicity check:** write the least code that fully solves the request. No features, options or configurability nobody asked for; no wrapper layers around a single call; no error handling for situations that cannot happen (handle real failures, not imagined ones). If the solution is much longer than the problem seems to need — 200 lines where 50 would do — stop and simplify before reporting. Ask: would a senior engineer reviewing this call it overcomplicated?
+
 ## 5. Errors
 
 - Never swallow errors (`catch {}` / `except: pass`). Handle, wrap with context, or let them propagate.

@@ -23,6 +23,16 @@ AI agents write code fast. Without rules, they also write code that is hard to c
 
 These skills give the agent the same playbook a good engineering team uses, so **every project it touches stays easy to upgrade, debug, secure and continue** — whether you work alone or with a team.
 
+## Core principles
+
+1. **Read before writing, confirm before changing.** The agent checks the real code and confirms the problem with you before editing.
+2. **Surgical and simple.** Every changed line traces back to your request; no speculative features or abstractions.
+3. **Two-way, not blind obedience.** Assumptions, risks and better options are raised — then your decision is followed.
+4. **Evidence before "done".** Tests, builds and checks are run and reported honestly; large work goes in verified phases.
+5. **Consistent UI.** One `DESIGN.md` keeps every screen in the same style; reviews happen only when you ask.
+
+See them in action: [before/after examples](EXAMPLES.md).
+
 ## Skills
 
 | Skill | What it does |
@@ -51,6 +61,10 @@ More skills are coming — see the [Roadmap](#roadmap).
 | You must remember to ask "re-check everything" | For medium or large changes the agent asks **once** (when planning or when done) whether to run a full review; small changes are never slowed down. `review-changes` reports findings for your confirmation |
 
 ## Install
+
+### Fastest: copy one file
+
+No installation: copy [QUICKSTART.md](QUICKSTART.md) (or the Vietnamese [QUICKSTART.vi.md](QUICKSTART.vi.md)) into your project's `AGENTS.md` or `CLAUDE.md`. You get the 14 core rules; install the skills below for the full workflows, templates and references.
 
 ### Claude Code (recommended: plugin marketplace)
 
@@ -122,6 +136,8 @@ skills/<skill-name>/              # one folder per skill (Agent Skills format)
   templates/en | vi | shared      #   files the agent copies into your project
 scripts/                          # installers + validator
 docs/                             # tool support, how to write a skill, plans
+QUICKSTART.md, QUICKSTART.vi.md    # one-file version of the core rules
+EXAMPLES.md, EXAMPLES.vi.md        # before/after examples
 CREDITS.md                        # projects whose ideas inspired these skills
 ```
 

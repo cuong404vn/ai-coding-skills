@@ -23,6 +23,16 @@ AI agent viết code rất nhanh. Nhưng nếu không có quy tắc, code đó c
 
 Các skill ở đây trao cho agent bộ quy tắc mà một đội kỹ sư tốt vẫn dùng. Nhờ vậy **mọi dự án agent đụng vào đều dễ nâng cấp, dễ sửa lỗi, an toàn và dễ bàn giao**, dù bạn làm một mình hay làm nhóm.
 
+## Nguyên tắc cốt lõi
+
+1. **Đọc trước khi viết, xác nhận trước khi sửa.** Agent đọc code thật và xác nhận vấn đề với bạn trước khi chỉnh.
+2. **Sửa đúng chỗ, giữ đơn giản.** Mỗi dòng thay đổi đều truy được về yêu cầu của bạn; không thêm tính năng hay lớp trừu tượng "để dành".
+3. **Trao đổi hai chiều, không làm theo mù quáng.** Agent nêu giả định, rủi ro và cách tốt hơn, rồi làm theo quyết định của bạn.
+4. **Có bằng chứng mới báo xong.** Test, build và các bước kiểm tra được chạy và báo cáo trung thực; việc lớn làm theo từng phase có kiểm chứng.
+5. **Giao diện đồng bộ.** Một file `DESIGN.md` giữ mọi màn hình cùng phong cách; chỉ rà soát khi bạn yêu cầu.
+
+Xem cách áp dụng thực tế: [ví dụ trước và sau](EXAMPLES.vi.md).
+
 ## Danh sách skill
 
 | Skill | Chức năng |
@@ -51,6 +61,10 @@ Sẽ còn thêm nhiều skill nữa, xem [Lộ trình](#lộ-trình).
 | Bạn phải nhớ nhắn "đọc lại toàn bộ xem đúng đủ chưa" | Với thay đổi vừa hoặc lớn, agent hỏi **một lần** (lúc lên kế hoạch hoặc khi xong) có cần rà soát toàn bộ không; việc nhỏ thì không hỏi để khỏi mất thời gian. `review-changes` báo kết quả để bạn xác nhận |
 
 ## Cài đặt
+
+### Nhanh nhất: chép một file
+
+Không cần cài gì: chép nội dung [QUICKSTART.vi.md](QUICKSTART.vi.md) (hoặc bản tiếng Anh [QUICKSTART.md](QUICKSTART.md)) vào file `AGENTS.md` hoặc `CLAUDE.md` của dự án. Bạn có ngay 14 quy tắc cốt lõi; cài skill như hướng dẫn bên dưới để có đầy đủ quy trình, file mẫu và tài liệu tham khảo.
 
 ### Claude Code (khuyên dùng: plugin marketplace)
 
@@ -122,6 +136,8 @@ skills/<tên-skill>/               # mỗi skill một thư mục (chuẩn Agent
   templates/en | vi | shared      #   file mẫu agent chép vào dự án của bạn
 scripts/                          # script cài đặt + kiểm tra
 docs/                             # công cụ được hỗ trợ, cách viết skill, kế hoạch
+QUICKSTART.md, QUICKSTART.vi.md    # bản một file của các quy tắc cốt lõi
+EXAMPLES.md, EXAMPLES.vi.md        # ví dụ trước và sau
 CREDITS.md                        # các dự án đã truyền cảm hứng cho bộ skill
 ```
 

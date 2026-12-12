@@ -3,7 +3,7 @@ name: phased-plan
 description: Use when the work is too large to do safely in one pass, such as a new project, a big feature, a rewrite, a migration or a change across several modules; when the user asks for a plan, phases, milestones or step-by-step delivery; or when continuing work from an existing plan file. Also use for Vietnamese requests such as "lên kế hoạch", "lập kế hoạch dự án", "chia phase", "chia giai đoạn", "làm theo từng phase", "tạo file kế hoạch", "dự án lớn", "update lớn", "làm tiếp phase", "tiếp tục kế hoạch".
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Phased Plan
@@ -39,6 +39,7 @@ Create `docs/plans/YYYY-MM-DD-<short-name>.md` (or the location the project alre
 - keeps each phase small enough to finish and verify in one working session (roughly 1–10 files);
 - gives every phase: goal, task checklist, **exact files to create or change**, the interfaces it uses and provides (functions, endpoints, schemas, components), **acceptance criteria**, how it will be tested (commands and expected results), risks, and status;
 - has tasks concrete enough that only one reasonable implementation fits — no "handle edge cases", "add validation", "TBD" or "similar to above"; name the cases, the rules, the files;
+- pairs every task with how it will be verified, in the form `task → verify: check` (for example "add VAT calculation → verify: unit tests for 0 %, 8 %, 10 % and rounding pass");
 - starts with **Global constraints**: exact values and rules every phase must respect (versions, limits, naming, data formats, performance budgets), written once;
 - includes **Review focus**: the few inputs or failure modes the requirements imply but no test covers yet, each assigned to the phase that owns it;
 - lists decisions made and open questions;

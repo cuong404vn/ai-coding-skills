@@ -12,6 +12,7 @@ Các skill trong repo này được viết mới hoàn toàn. Trong quá trình 
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | MIT | Avoiding generic "AI-looking" UI and copy, the competitor-name test for headlines, real material only with no invented proof |
 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | VoltAgent | MIT | DESIGN.md as a design memory for agents: semantic tokens, component states, do/don't rules |
 | [superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT | Evidence before completion claims, systematic debugging, detailed plans with judgment-call logs, two-pass reviews, writing skill descriptions as triggers rather than workflow summaries |
+| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | multica-ai, based on [observations by Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) | No license file (ideas only) | Every changed line should trace to the request, clean up only your own orphans, no handling for impossible cases, turning tasks into verifiable goals, a one-file quick-start format |
 
 Also built on widely published public guidance: WCAG 2.2, Nielsen's usability heuristics, OWASP recommendations, Conventional Commits, Semantic Versioning and Keep a Changelog.
 

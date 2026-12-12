@@ -19,6 +19,8 @@ For anything larger than a small, clear edit:
 
 - Restate the goal in one or two sentences when the request is ambiguous or large, so misunderstandings surface before code is written.
 - Ask only questions whose answers change the result and cannot be found in the code. Ask at most about three at a time, each with a recommended default, so the user can answer "ok, defaults".
+- If the request can reasonably be read in more than one way and the readings lead to different results, list the readings and ask which one is meant — never pick one silently.
+- Turn vague goals into checkable ones before starting: "make it faster" → "page loads in under 2 s on the product list"; "fix the login" → "a test reproducing the failed login passes".
 - If you can proceed safely with a reasonable assumption, proceed and state the assumption instead of blocking.
 
 ## 2. When to Speak Up

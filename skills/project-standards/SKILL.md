@@ -3,7 +3,7 @@ name: project-standards
 description: Use when starting a new project or app, adding a feature, fixing a bug, updating or refactoring existing code, reviewing code or architecture, setting up git workflow, tests, CI or quality gates, writing project rules (AGENTS.md, CLAUDE.md, README, CONTRIBUTING) or hardening security, in any language or framework, solo or in a team. Also use for Vietnamese requests such as "tạo dự án mới", "làm app mới", "code chuẩn", "code theo cấu trúc", "dễ bảo trì, dễ nâng cấp", "refactor", "tách code", "sửa lỗi", "fix bug", "update tính năng", "thêm tính năng", "review code", "bảo mật", "viết quy tắc dự án", "làm việc nhóm".
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Project Standards
@@ -22,7 +22,7 @@ Use the least structure that keeps change local. Avoid both a fast pile of hidde
 ## Non-negotiable Agent Rules
 
 1. **Read before writing.** Read `AGENTS.md`, `CLAUDE.md`, `PROJECT_RULES.md`, `README`, and the code you will touch. Follow existing conventions over your preferences.
-2. **Stay in scope.** Change only what the task needs. Note unrelated problems in your report instead of fixing them silently.
+2. **Stay in scope — surgical changes.** Change only what the task needs; every changed line should trace back to the request. Match the surrounding style even if you would write it differently; do not reformat, rename or "improve" neighbouring code. Remove imports, variables and functions that *your* change made unused, but only report dead code that already existed. Note unrelated problems in your report instead of fixing them silently.
 3. **Never hard-code or print secrets.** Keys, tokens, passwords and personal data go in environment/config, never in code, logs, commits, or your replies.
 4. **Ask before anything large or irreversible:** new architecture, new major dependency, deleting or migrating data, breaking a public contract, force-pushing, rewriting history.
 5. **Verify, then report honestly.** Run the project's format, lint, type-check, test and build commands. Report what passed, what failed (with output), and what you could not check. Never call unverified work done — every claim needs the evidence listed in "Evidence Before Claims".

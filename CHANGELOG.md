@@ -5,6 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-12
+
+### Added
+- `QUICKSTART.md` / `QUICKSTART.vi.md`: one-file version of the 14 core rules to paste into `AGENTS.md` or `CLAUDE.md`.
+- `EXAMPLES.md` / `EXAMPLES.vi.md`: nine before/after examples.
+- README: "Core principles" section and a "copy one file" install option.
+- CREDITS: andrej-karpathy-skills.
+
+### Changed
+- `project-standards` 1.5.0: surgical-change rule (every changed line traces to the request; clean up only your own orphans), simplicity check (no handling for impossible cases), list interpretations instead of picking silently, turn vague goals into checkable ones.
+- `phased-plan` 1.2.0: every task paired with `task → verify: check`.
+
 ## [1.5.0] - 2026-12-04
 
 ### Added
